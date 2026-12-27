@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">SaponiLab Reiferegal</string>
+    <string name="widget_cure_rack_desc">Zeigt aktive Seifen- und Kerzen-Reifetage auf dem Startbildschirm.</string>
+    <string name="tile_fresh_batch_label">Neuer Chargen-Timer</string>
+    <string name="shortcut_new_soap_short">Neue Seife</string>
+    <string name="shortcut_new_soap_long">Neue Seifen-Lauge Charge</string>
+    <string name="shortcut_new_candle_short">Neue Kerze</string>
+    <string name="shortcut_new_candle_long">Neuer Kerzen-Guss</string>
+</resources>

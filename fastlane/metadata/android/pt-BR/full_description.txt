@@ -1,0 +1,9 @@
+SaponiLab é o diário offline essencial para artesãos de sabões e velas, com cálculos precisos de saponificação.
+
+DESTAQUES:
+- Saponificação NaOH, KOH e dual em mais de 85 óleos com radar de qualidade de 6 eixos.
+- Formulação de velas com carga de fragrância e temperaturas de despejo em mais de 14 ceras.
+- Acompanhamento de cura com widgets Glance na tela inicial.
+- Custos de lote COGS, margens de lucro e exportação CSV/JSON.
+- Atelier Pro opcional: scanner de laudos com IA, PDFs INCI e sync Firestore.
+- 100% offline, sem anúncios e sem login obrigatório.

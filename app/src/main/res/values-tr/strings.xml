@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">SaponiLab Olgunlaşma Rafı</string>
+    <string name="widget_cure_rack_desc">Ana ekranda sabun ve mum olgunlaşma geri sayımını gösterir.</string>
+    <string name="tile_fresh_batch_label">Yeni Parti Zamanlayıcısı</string>
+    <string name="shortcut_new_soap_short">Yeni Sabun</string>
+    <string name="shortcut_new_soap_long">Yeni Kostik Sabun Partisi</string>
+    <string name="shortcut_new_candle_short">Yeni Mum</string>
+    <string name="shortcut_new_candle_long">Yeni Mum Dökümü</string>
+</resources>

@@ -1,0 +1,9 @@
+SaponiLab ist das digitale Handbuch für Seifensieder und Kerzenmacher. Präzise Verseifung & Kerzenformulierung.
+
+FUNKTIONEN:
+- NaOH, KOH & Dual-Verseifung für 85+ Öle mit 6-Achsen Qualitätsradar.
+- Duftöl-Berechnung & Gießtemperaturen für 14+ Wachsarten.
+- Reifetage-Tracker mit Startbildschirm-Widgets.
+- COGS-Stückkosten und CSV/JSON Export.
+- Optionales Atelier Pro: KI-Dokumentenscanner, INCI-PDFs & Firestore-Sync.
+- 100% offline, werbefrei & kein Zwanglogin.

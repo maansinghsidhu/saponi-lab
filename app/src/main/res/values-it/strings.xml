@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">Scaffale stagionatura SaponiLab</string>
+    <string name="widget_cure_rack_desc">Mostra il conto alla rovescia di stagionatura di saponi e candele nella schermata principale.</string>
+    <string name="tile_fresh_batch_label">Nuovo lotto</string>
+    <string name="shortcut_new_soap_short">Nuovo sapone</string>
+    <string name="shortcut_new_soap_long">Nuovo lotto di sapone con soda</string>
+    <string name="shortcut_new_candle_short">Nuova candela</string>
+    <string name="shortcut_new_candle_long">Nuovo colaggio candela</string>
+</resources>

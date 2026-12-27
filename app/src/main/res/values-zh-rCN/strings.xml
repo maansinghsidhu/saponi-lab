@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">SaponiLab 熟成架</string>
+    <string name="widget_cure_rack_desc">在主屏幕上显示肥皂和蜡烛的熟成倒计时。</string>
+    <string name="tile_fresh_batch_label">新批次计时器</string>
+    <string name="shortcut_new_soap_short">新肥皂</string>
+    <string name="shortcut_new_soap_long">新碱液肥皂批次</string>
+    <string name="shortcut_new_candle_short">新蜡烛</string>
+    <string name="shortcut_new_candle_long">新蜡烛灌注</string>
+</resources>

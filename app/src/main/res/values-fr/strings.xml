@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">Tableau de cure SaponiLab</string>
+    <string name="widget_cure_rack_desc">Affiche les comptes à rebours de cure de savons et bougies sur l\'écran d\'accueil.</string>
+    <string name="tile_fresh_batch_label">Nouveau lot</string>
+    <string name="shortcut_new_soap_short">Nouveau savon</string>
+    <string name="shortcut_new_soap_long">Nouvelle lessive de savon</string>
+    <string name="shortcut_new_candle_short">Nouvelle bougie</string>
+    <string name="shortcut_new_candle_long">Nouvelle coulée de bougie</string>
+</resources>

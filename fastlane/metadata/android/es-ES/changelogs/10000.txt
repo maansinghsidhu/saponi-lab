@@ -1,0 +1,1 @@
+Lanzamiento inicial de SaponiLab v1.0.0 con cálculos de jabón y velas, control de curado y sin anuncios.

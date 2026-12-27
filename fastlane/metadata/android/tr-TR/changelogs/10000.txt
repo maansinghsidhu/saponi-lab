@@ -1,0 +1,1 @@
+SaponiLab v1.0.0 ilk sürümü; sabun-mum hesaplayıcıları ve olgunlaşma takibi ile yayında.

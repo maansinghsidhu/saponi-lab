@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">Painel de Cura SaponiLab</string>
+    <string name="widget_cure_rack_desc">Mostra contagens regressivas de cura de sabão e velas na tela inicial.</string>
+    <string name="tile_fresh_batch_label">Novo Timer de Lote</string>
+    <string name="shortcut_new_soap_short">Novo Sabão</string>
+    <string name="shortcut_new_soap_long">Novo Lote de Sabão e Soda</string>
+    <string name="shortcut_new_candle_short">Nova Vela</string>
+    <string name="shortcut_new_candle_long">Novo Despejo de Vela</string>
+</resources>

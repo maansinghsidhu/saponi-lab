@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">Panel de curado SaponiLab</string>
+    <string name="widget_cure_rack_desc">Muestra la cuenta regresiva de curado de jabones y velas en tu pantalla de inicio.</string>
+    <string name="tile_fresh_batch_label">Nuevo temporizador de lote</string>
+    <string name="shortcut_new_soap_short">Nuevo jabón</string>
+    <string name="shortcut_new_soap_long">Nuevo lote de jabón de sosa</string>
+    <string name="shortcut_new_candle_short">Nueva vela</string>
+    <string name="shortcut_new_candle_long">Nuevo vertido de vela</string>
+</resources>

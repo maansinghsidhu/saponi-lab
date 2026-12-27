@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">SaponiLab</string>
+    <string name="widget_cure_rack_label">SaponiLab Cure Rack</string>
+    <string name="widget_cure_rack_desc">Shows active soap and candle cure countdowns on your home screen.</string>
+    <string name="tile_fresh_batch_label">New Batch Timer</string>
+    <string name="shortcut_new_soap_short">New Soap</string>
+    <string name="shortcut_new_soap_long">New Soap Lye Batch</string>
+    <string name="shortcut_new_candle_short">New Candle</string>
+    <string name="shortcut_new_candle_long">New Candle Pour</string>
+</resources>
