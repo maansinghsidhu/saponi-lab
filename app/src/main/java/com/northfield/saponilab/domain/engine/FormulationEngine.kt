@@ -31,34 +31,11 @@ object FormulationEngine {
         val validOils = input.oils.filter { it.grams > 0.0 }
         val totalOilGrams = validOils.sumOf { it.grams }
         if (totalOilGrams <= 0.0) {
-            return SoapCalculationResult(
-                totalOilGrams = 0.0,
-                naohGrams = 0.0,
-                kohGrams = 0.0,
-                totalLyeGrams = 0.0,
-                waterGrams = 0.0,
-                fragranceGrams = 0.0,
-                totalBatchGrams = 0.0,
-                effectiveLyeConcentrationPct = 0.0,
-                waterToLyeRatio = 0.0,
-                barWeightGrams = 0.0,
-                profile = BarQualityProfile(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
-                inciDescending = emptyList(),
-                oilIngredientCost = 0.0,
-                safetyFlags = listOf(
-                    SafetyFlag(
-                        code = "EMPTY_OILS",
-                        title = "Add Base Oils",
-                        detail = "Add at least one oil or butter above 0 g to compute lye and water.",
-                        severity = SafetySeverity.CAUTION,
-                    ),
-                ),
-            )
+            return emptySoapResult()
         }
 
         val superfat = input.superfatPct.coerceIn(MIN_SUPERFAT_PCT, MAX_SUPERFAT_PCT)
         val lyeFactor = 1.0 - (superfat / 100.0)
-
         val naohFraction = when (input.lyeType) {
             LyeType.NAOH -> 1.0
             LyeType.KOH -> 0.0
@@ -70,17 +47,7 @@ object FormulationEngine {
         val rawNaoh = validOils.sumOf { it.grams * it.naohSap } * lyeFactor * naohFraction
         val rawKoh = validOils.sumOf { it.grams * it.kohSap } * lyeFactor * kohFraction * kohPurityScale
         val totalLye = rawNaoh + rawKoh
-
-        val waterGrams = when (input.waterMode) {
-            WaterCalcMode.LYE_CONCENTRATION -> {
-                val conc = input.lyeConcentrationPct.coerceIn(MIN_LYE_CONC_PCT, MAX_LYE_CONC_PCT) / 100.0
-                if (totalLye > 0.0) totalLye * (1.0 - conc) / conc else 0.0
-            }
-            WaterCalcMode.WATER_PERCENT_OF_OILS -> {
-                totalOilGrams * (input.waterPctOfOils.coerceIn(15.0, 60.0) / 100.0)
-            }
-        }
-
+        val waterGrams = computeSoapWaterGrams(input, totalOilGrams, totalLye)
         val fragranceGrams = totalOilGrams * (input.fragrancePctOfOils.coerceIn(0.0, 15.0) / 100.0)
         val totalBatchGrams = totalOilGrams + totalLye + waterGrams + fragranceGrams
         val effectiveLyeConc = if ((totalLye + waterGrams) > 0.0) {
@@ -88,21 +55,10 @@ object FormulationEngine {
         } else {
             0.0
         }
-        val waterToLyeRatio = if (totalLye > 0.0) waterGrams / totalLye else 0.0
         val barCount = max(1, input.barCount)
-        val barWeight = totalBatchGrams / barCount
-
         val profile = computeBarProfile(validOils, totalOilGrams, superfat)
-        val inciList = buildSoapInciList(
-            oils = validOils,
-            lyeType = input.lyeType,
-            waterGrams = waterGrams,
-            naohGrams = rawNaoh,
-            kohGrams = rawKoh,
-            fragranceGrams = fragranceGrams,
-        )
+        val inciList = buildSoapInciList(validOils, input.lyeType, waterGrams, rawNaoh, rawKoh, fragranceGrams)
         val oilCost = validOils.sumOf { (it.grams / 1000.0) * it.costPerKg }
-        val flags = buildSoapSafetyFlags(superfat, effectiveLyeConc, input.fragrancePctOfOils, profile)
 
         return SoapCalculationResult(
             totalOilGrams = round1(totalOilGrams),
@@ -113,13 +69,51 @@ object FormulationEngine {
             fragranceGrams = round1(fragranceGrams),
             totalBatchGrams = round1(totalBatchGrams),
             effectiveLyeConcentrationPct = round1(effectiveLyeConc),
-            waterToLyeRatio = round2(waterToLyeRatio),
-            barWeightGrams = round1(barWeight),
+            waterToLyeRatio = round2(if (totalLye > 0.0) waterGrams / totalLye else 0.0),
+            barWeightGrams = round1(totalBatchGrams / barCount),
             profile = profile,
             inciDescending = inciList,
             oilIngredientCost = round2(oilCost),
-            safetyFlags = flags,
+            safetyFlags = buildSoapSafetyFlags(superfat, effectiveLyeConc, input.fragrancePctOfOils, profile),
         )
+    }
+
+    private fun emptySoapResult(): SoapCalculationResult = SoapCalculationResult(
+        totalOilGrams = 0.0,
+        naohGrams = 0.0,
+        kohGrams = 0.0,
+        totalLyeGrams = 0.0,
+        waterGrams = 0.0,
+        fragranceGrams = 0.0,
+        totalBatchGrams = 0.0,
+        effectiveLyeConcentrationPct = 0.0,
+        waterToLyeRatio = 0.0,
+        barWeightGrams = 0.0,
+        profile = BarQualityProfile(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),
+        inciDescending = emptyList(),
+        oilIngredientCost = 0.0,
+        safetyFlags = listOf(
+            SafetyFlag(
+                code = "EMPTY_OILS",
+                title = "Add Base Oils",
+                detail = "Add at least one oil or butter above 0 g to compute lye and water.",
+                severity = SafetySeverity.CAUTION,
+            ),
+        ),
+    )
+
+    private fun computeSoapWaterGrams(
+        input: SoapCalculationInput,
+        totalOilGrams: Double,
+        totalLye: Double,
+    ): Double = when (input.waterMode) {
+        WaterCalcMode.LYE_CONCENTRATION -> {
+            val conc = input.lyeConcentrationPct.coerceIn(MIN_LYE_CONC_PCT, MAX_LYE_CONC_PCT) / 100.0
+            if (totalLye > 0.0) totalLye * (1.0 - conc) / conc else 0.0
+        }
+        WaterCalcMode.WATER_PERCENT_OF_OILS -> {
+            totalOilGrams * (input.waterPctOfOils.coerceIn(15.0, 60.0) / 100.0)
+        }
     }
 
     private fun computeBarProfile(

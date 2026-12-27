@@ -48,7 +48,7 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-data class RadarAxisSpec(
+private data class RadarAxisSpec(
     val label: String,
     val score: Double,
     val idealMin: Double,
