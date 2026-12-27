@@ -314,7 +314,7 @@ object FormulationEngine {
             flags += SafetyFlag(
                 code = "POUR_TEMP_DRIFT",
                 title = "Pour Temperature Offset",
-                detail = "Pour offset ${pourOffsetC}°C may cause sinkholes or frosting on cooling.",
+                detail = "Pour offset $pourOffsetC°C may cause sinkholes or frosting on cooling.",
                 severity = SafetySeverity.CAUTION,
             )
         }

@@ -145,7 +145,7 @@ fun FormulationRadarCanvasDeck(
                     text = if (mode == BatchMode.SOAP) {
                         "INS ${soapProfile.rawIns.roundToInt()} · Iodine ${soapProfile.rawIodine.roundToInt()}"
                     } else {
-                        "Max FO ${waxMaxFragrancePct}%"
+                        "Max FO $waxMaxFragrancePct%"
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = if (overLimit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
@@ -309,7 +309,7 @@ fun FormulationRadarCanvasDeck(
                 )
                 TactileParameterSlider(
                     label = "Pour Temp Trim",
-                    valueText = if (pourTempOffsetC >= 0) "+${pourTempOffsetC}°C" else "${pourTempOffsetC}°C",
+                    valueText = if (pourTempOffsetC >= 0) "+$pourTempOffsetC°C" else "$pourTempOffsetC°C",
                     value = pourTempOffsetC.toFloat(),
                     range = -10f..10f,
                     steps = 19,

@@ -55,10 +55,11 @@ object BatchExportCodec {
     fun sanitizeCsvCell(raw: String): String {
         val normalized = raw.replace("\u0000", "")
         val trimmedLeading = normalized.trimStart(' ')
-        val isDangerous = trimmedLeading.isNotEmpty() && when (trimmedLeading[0]) {
-            '=', '+', '-', '@', '\t', '\r' -> true
-            else -> false
-        }
+        val isDangerous = trimmedLeading.isNotEmpty() &&
+            when (trimmedLeading[0]) {
+                '=', '+', '-', '@', '\t', '\r' -> true
+                else -> false
+            }
         val safe = if (isDangerous) "'$normalized" else normalized
         val escaped = safe.replace("\"", "\"\"")
         val needsQuotes = escaped.contains(',') ||
