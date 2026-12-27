@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -41,10 +40,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.saponilab.domain.catalog.OilCatalog
 import com.northfield.saponilab.domain.catalog.WaxCatalog
@@ -70,7 +73,7 @@ fun FormulateWorkspace(
     onShareBenchCard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showOilPicker by remember { mutableStateOf(false) }
+    var showOilPicker by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -251,16 +254,19 @@ fun LiveChemistrySummaryCard(
                             FormulationEngine.formatMass(r.naohGrams, massUnit)
                         },
                         testTag = "metric_primary_lye",
+                        modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
                         label = "Water / Liquid",
                         value = FormulationEngine.formatMass(r.waterGrams, massUnit),
                         testTag = "metric_water",
+                        modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
                         label = "Total Batch",
                         value = FormulationEngine.formatMass(r.totalBatchGrams, massUnit),
                         testTag = "metric_total_batch",
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 if (state.soapInput.lyeType == LyeType.HYBRID) {
@@ -290,16 +296,19 @@ fun LiveChemistrySummaryCard(
                         label = "Net Wax",
                         value = FormulationEngine.formatMass(r.netWaxGrams, massUnit),
                         testTag = "metric_net_wax",
+                        modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
                         label = "Fragrance Oil",
                         value = FormulationEngine.formatMass(r.fragranceOilGrams, massUnit),
                         testTag = "metric_fragrance_oil",
+                        modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
                         label = "Total Pour",
                         value = FormulationEngine.formatMass(r.totalFillGrams, massUnit),
                         testTag = "metric_total_pour",
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 val heatStr = FormulationEngine.formatTemp(r.heatToTempC, tempUnit)
@@ -320,8 +329,9 @@ private fun MetricReadout(
     label: String,
     value: String,
     testTag: String,
+    modifier: Modifier = Modifier,
 ) {
-    Column {
+    Column(modifier = modifier.padding(end = 4.dp)) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
@@ -465,7 +475,10 @@ private fun SoapLedgerSection(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     val naohPct = state.soapInput.naohSharePct.roundToInt()
-                    Text("NaOH Share: $naohPct% / KOH ${100 - naohPct}%")
+                    Text(
+                        text = "NaOH Share: $naohPct% / KOH ${100 - naohPct}%",
+                        modifier = Modifier.weight(1f),
+                    )
                     Row {
                         IconButton(onClick = { viewModel.updateSoapNaohShare(state.soapInput.naohSharePct - 10.0) }) {
                             Icon(Icons.Outlined.Remove, contentDescription = "Decrease NaOH share")
@@ -485,6 +498,7 @@ private fun SoapLedgerSection(
                 Text(
                     "Bars: ${state.soapInput.barCount} · Fragrance: ${state.soapInput.fragrancePctOfOils}%",
                     style = SaponiNumericMedium,
+                    modifier = Modifier.weight(1f),
                 )
                 Row {
                     IconButton(onClick = { viewModel.updateSoapBarCount(state.soapInput.barCount - 1) }) {
@@ -544,7 +558,7 @@ private fun CandleLedgerSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text("Vessels in Batch", style = MaterialTheme.typography.titleSmall)
                     Text(
                         text = "${state.candleInput.vesselCount} jars × ${state.candleInput.vesselNetFillGrams.roundToInt()} g net fill",
@@ -583,7 +597,7 @@ private fun CandleLedgerSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text("Per-Vessel Net Fill", style = MaterialTheme.typography.titleSmall)
                     Text(
                         text = "Wax ${state.candleResult.waxPerVesselGrams} g + FO ${state.candleResult.fragrancePerVesselGrams} g / jar",
@@ -664,12 +678,13 @@ fun SafetyFlagsCard(
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun OilCatalogPickerDialog(
     onDismiss: () -> Unit,
     onSelectOil: (String) -> Unit,
 ) {
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val filtered = remember(query) {
         val q = query.trim().lowercase()
         if (q.isEmpty()) {
@@ -685,6 +700,7 @@ private fun OilCatalogPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Add Oil / Butter (${OilCatalog.allOils.size})") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -697,7 +713,7 @@ private fun OilCatalogPickerDialog(
                         .fillMaxWidth()
                         .testTag("input_oil_search"),
                 )
-                LazyColumn(modifier = Modifier.height(280.dp)) {
+                LazyColumn(modifier = Modifier.heightIn(max = 280.dp)) {
                     items(filtered, key = { it.id }) { spec ->
                         Surface(
                             onClick = { onSelectOil(spec.id) },

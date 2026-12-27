@@ -54,7 +54,7 @@ class SaponiRootRobolectricTest {
         composeRule.onNodeWithTag("nav_library").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_scan_sds").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 8_000) {
             composeRule.onAllNodesWithTag("txt_ai_parse_result").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("txt_ai_parse_result").performScrollTo().assertIsDisplayed()

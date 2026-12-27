@@ -140,6 +140,7 @@ fun FormulationRadarCanvasDeck(
                     },
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = if (mode == BatchMode.SOAP) {
@@ -157,7 +158,7 @@ fun FormulationRadarCanvasDeck(
             Canvas(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(216.dp)
+                    .height(236.dp)
                     .testTag("formulation_radar_canvas")
                     .semantics {
                         contentDescription = axes.joinToString(", ") {

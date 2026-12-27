@@ -57,7 +57,7 @@ object BatchExportCodec {
         val trimmedLeading = normalized.trimStart(' ')
         val isDangerous = trimmedLeading.isNotEmpty() &&
             when (trimmedLeading[0]) {
-                '=', '+', '-', '@', '\t', '\r' -> true
+                '=', '+', '-', '@', '\t', '\r', '\n' -> true
                 else -> false
             }
         val safe = if (isDangerous) "'$normalized" else normalized
@@ -125,13 +125,25 @@ object BatchExportCodec {
             if (parsed.batches.size > MAX_IMPORT_BATCHES) {
                 return ImportResult.Failure("Import exceeds $MAX_IMPORT_BATCHES batch record limit.")
             }
-            val cleaned = parsed.batches.map { record ->
+            val cleaned = parsed.batches.mapIndexed { idx, record ->
+                val safeId = record.id
+                    .replace(Regex("[^A-Za-z0-9_-]"), "_")
+                    .trim('_')
+                    .take(64)
+                    .ifBlank { "imported_$idx" }
                 record.copy(
+                    id = safeId,
                     title = record.title.take(MAX_TITLE_LENGTH).ifBlank { "Imported Batch" },
+                    primarySummary = record.primarySummary.take(200),
+                    totalBatchGrams = record.totalBatchGrams.coerceAtLeast(0.0),
+                    lyeOrWaxGrams = record.lyeOrWaxGrams.coerceAtLeast(0.0),
+                    waterOrFragranceGrams = record.waterOrFragranceGrams.coerceAtLeast(0.0),
+                    superfatOrLoadPct = record.superfatOrLoadPct.coerceIn(0.0, 100.0),
+                    unitCogs = record.unitCogs.coerceAtLeast(0.0),
                     notes = record.notes.take(MAX_NOTES_LENGTH),
                     unitCount = record.unitCount.coerceIn(1, 10_000),
                     cureDays = record.cureDays.coerceIn(0, 365),
-                    inciIngredients = record.inciIngredients.take(50),
+                    inciIngredients = record.inciIngredients.take(50).map { it.take(120) },
                 )
             }
             ImportResult.Success(cleaned)

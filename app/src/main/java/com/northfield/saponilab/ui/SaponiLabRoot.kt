@@ -28,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -101,6 +102,10 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                 .padding(horizontal = 16.dp),
         ) {
             val isDualPane = maxWidth >= 720.dp
+            val workspaceScroll = rememberScrollState()
+            LaunchedEffect(state.activeTab) {
+                workspaceScroll.scrollTo(0)
+            }
 
             Column(modifier = Modifier.fillMaxSize()) {
                 Spacer(Modifier.height(8.dp))
@@ -251,7 +256,7 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .verticalScroll(rememberScrollState()),
+                            .verticalScroll(workspaceScroll),
                     ) {
                         ActiveWorkspaceContent(
                             state = state,
