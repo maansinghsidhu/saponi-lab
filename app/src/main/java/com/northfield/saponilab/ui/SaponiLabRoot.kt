@@ -35,11 +35,13 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.northfield.saponilab.R
 import com.northfield.saponilab.domain.model.AppTier
 import com.northfield.saponilab.domain.model.BatchMode
 import com.northfield.saponilab.ui.components.FormulationRadarCanvasDeck
@@ -58,6 +60,8 @@ import java.io.File
 fun SaponiLabRoot(viewModel: SaponiViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val shareInciPdfTitle = stringResource(R.string.share_inci_pdf_title)
+    val shareBenchCardTitle = stringResource(R.string.share_bench_card_title)
 
     BackHandler(enabled = state.activeTab != StudioTab.FORMULATE) {
         viewModel.selectTab(StudioTab.FORMULATE)
@@ -84,7 +88,7 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
-            context.startActivity(Intent.createChooser(sendIntent, "Share SaponiLab INCI PDF"))
+            context.startActivity(Intent.createChooser(sendIntent, shareInciPdfTitle))
         }
     }
 
@@ -116,15 +120,15 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "SaponiLab",
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.onBackground,
                         )
                         Text(
                             text = if (state.entitlement.tier == AppTier.PRO) {
-                                "${state.preferences.studioName} · Pro"
+                                stringResource(R.string.header_subtitle_pro_fmt, state.preferences.studioName)
                             } else {
-                                "Botanical Formulation Ledger"
+                                stringResource(R.string.header_subtitle_free)
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -141,25 +145,31 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     StudioTabPill(
-                        label = "Formulate",
+                        label = stringResource(R.string.nav_tab_formulate),
                         selected = state.activeTab == StudioTab.FORMULATE,
                         testTag = "nav_formulate",
                         onClick = { viewModel.selectTab(StudioTab.FORMULATE) },
                     )
                     StudioTabPill(
-                        label = "Cure & COGS",
+                        label = stringResource(R.string.nav_tab_cure_cogs),
                         selected = state.activeTab == StudioTab.CURE_COGS,
                         testTag = "nav_cure_cogs",
                         onClick = { viewModel.selectTab(StudioTab.CURE_COGS) },
                     )
                     StudioTabPill(
-                        label = "Vault & AI",
+                        label = stringResource(R.string.nav_tab_vault_ai),
                         selected = state.activeTab == StudioTab.LIBRARY_AI,
                         testTag = "nav_library",
                         onClick = { viewModel.selectTab(StudioTab.LIBRARY_AI) },
                     )
                     StudioTabPill(
-                        label = if (state.entitlement.tier == AppTier.PRO) "Pro ✓" else "Atelier Pro",
+                        label = stringResource(
+                            if (state.entitlement.tier == AppTier.PRO) {
+                                R.string.nav_tab_pro_unlocked
+                            } else {
+                                R.string.nav_tab_atelier_pro
+                            },
+                        ),
                         selected = state.activeTab == StudioTab.ATELIER_PRO,
                         testTag = "nav_settings",
                         onClick = { viewModel.selectTab(StudioTab.ATELIER_PRO) },
@@ -189,7 +199,7 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                             IconButton(onClick = viewModel::clearStatusBanner) {
                                 Icon(
                                     Icons.Outlined.Close,
-                                    contentDescription = "Dismiss status",
+                                    contentDescription = stringResource(R.string.cd_dismiss_status),
                                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 )
                             }
@@ -214,7 +224,7 @@ fun SaponiLabRoot(viewModel: SaponiViewModel) {
                                 viewModel = viewModel,
                                 showInlineGaugeDeck = false,
                                 onShareBenchCard = {
-                                    shareText("SaponiLab Bench Card", viewModel.exportBenchCardText(), "text/plain")
+                                    shareText(shareBenchCardTitle, viewModel.exportBenchCardText(), "text/plain")
                                 },
                                 onExportTextPayload = shareText,
                                 onSharePdfFile = sharePdf,

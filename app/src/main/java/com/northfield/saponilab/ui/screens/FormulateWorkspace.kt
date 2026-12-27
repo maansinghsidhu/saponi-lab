@@ -46,9 +46,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.saponilab.R
 import com.northfield.saponilab.domain.catalog.OilCatalog
 import com.northfield.saponilab.domain.catalog.WaxCatalog
 import com.northfield.saponilab.domain.engine.FormulationEngine
@@ -88,7 +90,7 @@ fun FormulateWorkspace(
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
                 modifier = Modifier.testTag("mode_soap"),
             ) {
-                Text("Soap Lye")
+                Text(stringResource(R.string.mode_soap_lye))
             }
             SegmentedButton(
                 selected = state.batchMode == BatchMode.CANDLE,
@@ -96,14 +98,14 @@ fun FormulateWorkspace(
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
                 modifier = Modifier.testTag("mode_candle"),
             ) {
-                Text("Candle Pour")
+                Text(stringResource(R.string.mode_candle_pour))
             }
         }
 
         OutlinedTextField(
             value = state.batchTitle,
             onValueChange = viewModel::updateBatchTitle,
-            label = { Text("Formula Name") },
+            label = { Text(stringResource(R.string.label_formula_name)) },
             singleLine = true,
             modifier = Modifier
                 .fillMaxWidth()
@@ -118,22 +120,22 @@ fun FormulateWorkspace(
                 FilterChip(
                     selected = false,
                     onClick = { viewModel.applySoapPreset("bastille") },
-                    label = { Text("Bastille 50/22") },
+                    label = { Text(stringResource(R.string.preset_bastille)) },
                 )
                 FilterChip(
                     selected = false,
                     onClick = { viewModel.applySoapPreset("triple_butter") },
-                    label = { Text("Triple Butter") },
+                    label = { Text(stringResource(R.string.preset_triple_butter)) },
                 )
                 FilterChip(
                     selected = false,
                     onClick = { viewModel.applySoapPreset("liquid_koh") },
-                    label = { Text("Liquid KOH") },
+                    label = { Text(stringResource(R.string.preset_liquid_koh)) },
                 )
                 FilterChip(
                     selected = false,
                     onClick = { viewModel.applySoapPreset("hybrid_shave") },
-                    label = { Text("Dual-Lye Shave") },
+                    label = { Text(stringResource(R.string.preset_dual_lye_shave)) },
                 )
             }
         }
@@ -178,7 +180,7 @@ fun FormulateWorkspace(
         OutlinedTextField(
             value = state.batchNotes,
             onValueChange = viewModel::updateBatchNotes,
-            label = { Text("Bench Notes & Cure Conditions") },
+            label = { Text(stringResource(R.string.label_bench_notes)) },
             minLines = 2,
             maxLines = 4,
             modifier = Modifier.fillMaxWidth(),
@@ -197,7 +199,7 @@ fun FormulateWorkspace(
             ) {
                 Icon(Icons.Outlined.BookmarkAdd, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("Save to Cure Rack")
+                Text(stringResource(R.string.btn_save_to_cure_rack))
             }
             OutlinedButton(
                 onClick = onShareBenchCard,
@@ -207,7 +209,7 @@ fun FormulateWorkspace(
             ) {
                 Icon(Icons.Outlined.Share, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("Share Bench Card")
+                Text(stringResource(R.string.btn_share_bench_card))
             }
         }
     }
@@ -247,7 +249,9 @@ fun LiveChemistrySummaryCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     MetricReadout(
-                        label = if (state.soapInput.lyeType == LyeType.KOH) "KOH (90%)" else "NaOH Lye",
+                        label = stringResource(
+                            if (state.soapInput.lyeType == LyeType.KOH) R.string.metric_koh_90 else R.string.metric_naoh_lye,
+                        ),
                         value = if (state.soapInput.lyeType == LyeType.KOH) {
                             FormulationEngine.formatMass(r.kohGrams, massUnit)
                         } else {
@@ -257,13 +261,13 @@ fun LiveChemistrySummaryCard(
                         modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
-                        label = "Water / Liquid",
+                        label = stringResource(R.string.metric_water_liquid),
                         value = FormulationEngine.formatMass(r.waterGrams, massUnit),
                         testTag = "metric_water",
                         modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
-                        label = "Total Batch",
+                        label = stringResource(R.string.metric_total_batch),
                         value = FormulationEngine.formatMass(r.totalBatchGrams, massUnit),
                         testTag = "metric_total_batch",
                         modifier = Modifier.weight(1f),
@@ -273,7 +277,7 @@ fun LiveChemistrySummaryCard(
                     val naohStr = FormulationEngine.formatMass(r.naohGrams, massUnit)
                     val kohStr = FormulationEngine.formatMass(r.kohGrams, massUnit)
                     Text(
-                        text = "Dual-Lye Split: NaOH $naohStr + KOH $kohStr",
+                        text = stringResource(R.string.summary_dual_lye_split, naohStr, kohStr),
                         style = SaponiNumericMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
@@ -282,7 +286,13 @@ fun LiveChemistrySummaryCard(
                 val foStr = FormulationEngine.formatMass(r.fragranceGrams, massUnit)
                 val barStr = FormulationEngine.formatMass(r.barWeightGrams, massUnit)
                 Text(
-                    text = "Oils $oilsStr · FO $foStr · ${state.soapInput.barCount} bars ($barStr/bar)",
+                    text = stringResource(
+                        R.string.summary_soap_yield_fmt,
+                        oilsStr,
+                        foStr,
+                        state.soapInput.barCount,
+                        barStr,
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -293,19 +303,19 @@ fun LiveChemistrySummaryCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     MetricReadout(
-                        label = "Net Wax",
+                        label = stringResource(R.string.metric_net_wax),
                         value = FormulationEngine.formatMass(r.netWaxGrams, massUnit),
                         testTag = "metric_net_wax",
                         modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
-                        label = "Fragrance Oil",
+                        label = stringResource(R.string.metric_fragrance_oil),
                         value = FormulationEngine.formatMass(r.fragranceOilGrams, massUnit),
                         testTag = "metric_fragrance_oil",
                         modifier = Modifier.weight(1f),
                     )
                     MetricReadout(
-                        label = "Total Pour",
+                        label = stringResource(R.string.metric_total_pour),
                         value = FormulationEngine.formatMass(r.totalFillGrams, massUnit),
                         testTag = "metric_total_pour",
                         modifier = Modifier.weight(1f),
@@ -315,7 +325,13 @@ fun LiveChemistrySummaryCard(
                 val addFoStr = FormulationEngine.formatTemp(r.addFragranceTempC, tempUnit)
                 val pourStr = FormulationEngine.formatTemp(r.recommendedPourTempC, tempUnit)
                 Text(
-                    text = "Heat $heatStr · Add FO $addFoStr · Pour $pourStr · Cure ${r.recommendedCureDays}d",
+                    text = stringResource(
+                        R.string.summary_candle_temps_fmt,
+                        heatStr,
+                        addFoStr,
+                        pourStr,
+                        r.recommendedCureDays,
+                    ),
                     style = SaponiNumericMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -368,9 +384,12 @@ private fun SoapLedgerSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column {
-                    Text("Oils & Butters (${state.soapInput.oils.size})", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "${OilCatalog.allOils.size} verified fatty-acid specs offline",
+                        stringResource(R.string.soap_oils_butters_count_fmt, state.soapInput.oils.size),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        text = stringResource(R.string.soap_verified_oils_offline_fmt, OilCatalog.allOils.size),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -383,7 +402,7 @@ private fun SoapLedgerSection(
                 ) {
                     Icon(Icons.Outlined.Add, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text("Add Oil")
+                    Text(stringResource(R.string.btn_add_oil))
                 }
             }
 
@@ -399,7 +418,12 @@ private fun SoapLedgerSection(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(oil.oilName, style = MaterialTheme.typography.titleSmall)
                         Text(
-                            text = "${oil.grams.roundToInt()} g ($pct%) · SAP ${oil.naohSap}",
+                            text = stringResource(
+                                R.string.soap_oil_row_summary_fmt,
+                                oil.grams.roundToInt(),
+                                pct,
+                                oil.naohSap.toString(),
+                            ),
                             style = SaponiNumericMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -409,26 +433,35 @@ private fun SoapLedgerSection(
                             onClick = { viewModel.setOilGrams(oil.oilId, (oil.grams - 50.0).coerceAtLeast(10.0)) },
                             modifier = Modifier.testTag("btn_dec_oil_${oil.oilId}"),
                         ) {
-                            Icon(Icons.Outlined.Remove, contentDescription = "Decrease ${oil.oilName} by 50g")
+                            Icon(
+                                Icons.Outlined.Remove,
+                                contentDescription = stringResource(R.string.cd_decrease_oil_fmt, oil.oilName),
+                            )
                         }
                         IconButton(
                             onClick = { viewModel.setOilGrams(oil.oilId, oil.grams + 50.0) },
                             modifier = Modifier.testTag("btn_inc_oil_${oil.oilId}"),
                         ) {
-                            Icon(Icons.Outlined.Add, contentDescription = "Increase ${oil.oilName} by 50g")
+                            Icon(
+                                Icons.Outlined.Add,
+                                contentDescription = stringResource(R.string.cd_increase_oil_fmt, oil.oilName),
+                            )
                         }
                         IconButton(
                             onClick = { viewModel.removeOil(oil.oilId) },
                             modifier = Modifier.testTag("btn_remove_oil_${oil.oilId}"),
                         ) {
-                            Icon(Icons.Outlined.DeleteOutline, contentDescription = "Remove ${oil.oilName}")
+                            Icon(
+                                Icons.Outlined.DeleteOutline,
+                                contentDescription = stringResource(R.string.cd_remove_oil_fmt, oil.oilName),
+                            )
                         }
                     }
                 }
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Text("Lye & Liquid Strategy", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.soap_lye_liquid_strategy), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LyeType.entries.forEach { lye ->
                     FilterChip(
@@ -436,11 +469,13 @@ private fun SoapLedgerSection(
                         onClick = { viewModel.updateSoapLyeType(lye) },
                         label = {
                             Text(
-                                when (lye) {
-                                    LyeType.NAOH -> "NaOH Bar"
-                                    LyeType.KOH -> "KOH Liquid"
-                                    LyeType.HYBRID -> "Dual NaOH/KOH"
-                                },
+                                stringResource(
+                                    when (lye) {
+                                        LyeType.NAOH -> R.string.lye_chip_naoh
+                                        LyeType.KOH -> R.string.lye_chip_koh
+                                        LyeType.HYBRID -> R.string.lye_chip_hybrid
+                                    },
+                                ),
                             )
                         },
                         modifier = Modifier.testTag("chip_lye_${lye.name.lowercase()}"),
@@ -458,11 +493,13 @@ private fun SoapLedgerSection(
                     },
                     label = {
                         Text(
-                            if (state.soapInput.waterMode == WaterCalcMode.LYE_CONCENTRATION) {
-                                "Water: Lye Conc"
-                            } else {
-                                "Water: % of Oils"
-                            },
+                            stringResource(
+                                if (state.soapInput.waterMode == WaterCalcMode.LYE_CONCENTRATION) {
+                                    R.string.water_chip_lye_conc
+                                } else {
+                                    R.string.water_chip_pct_oils
+                                },
+                            ),
                         )
                     },
                 )
@@ -476,15 +513,21 @@ private fun SoapLedgerSection(
                 ) {
                     val naohPct = state.soapInput.naohSharePct.roundToInt()
                     Text(
-                        text = "NaOH Share: $naohPct% / KOH ${100 - naohPct}%",
+                        text = stringResource(R.string.soap_naoh_share_fmt, naohPct, 100 - naohPct),
                         modifier = Modifier.weight(1f),
                     )
                     Row {
                         IconButton(onClick = { viewModel.updateSoapNaohShare(state.soapInput.naohSharePct - 10.0) }) {
-                            Icon(Icons.Outlined.Remove, contentDescription = "Decrease NaOH share")
+                            Icon(
+                                Icons.Outlined.Remove,
+                                contentDescription = stringResource(R.string.cd_decrease_naoh_share),
+                            )
                         }
                         IconButton(onClick = { viewModel.updateSoapNaohShare(state.soapInput.naohSharePct + 10.0) }) {
-                            Icon(Icons.Outlined.Add, contentDescription = "Increase NaOH share")
+                            Icon(
+                                Icons.Outlined.Add,
+                                contentDescription = stringResource(R.string.cd_increase_naoh_share),
+                            )
                         }
                     }
                 }
@@ -496,23 +539,36 @@ private fun SoapLedgerSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Bars: ${state.soapInput.barCount} · Fragrance: ${state.soapInput.fragrancePctOfOils}%",
+                    stringResource(
+                        R.string.soap_bars_fragrance_fmt,
+                        state.soapInput.barCount,
+                        state.soapInput.fragrancePctOfOils.toString(),
+                    ),
                     style = SaponiNumericMedium,
                     modifier = Modifier.weight(1f),
                 )
                 Row {
                     IconButton(onClick = { viewModel.updateSoapBarCount(state.soapInput.barCount - 1) }) {
-                        Icon(Icons.Outlined.Remove, contentDescription = "Decrease bar count")
+                        Icon(
+                            Icons.Outlined.Remove,
+                            contentDescription = stringResource(R.string.cd_decrease_bar_count),
+                        )
                     }
                     IconButton(onClick = { viewModel.updateSoapBarCount(state.soapInput.barCount + 1) }) {
-                        Icon(Icons.Outlined.Add, contentDescription = "Increase bar count")
+                        Icon(
+                            Icons.Outlined.Add,
+                            contentDescription = stringResource(R.string.cd_increase_bar_count),
+                        )
                     }
                 }
             }
 
             if (state.soapResult.inciDescending.isNotEmpty()) {
                 Text(
-                    text = "INCI: ${state.soapResult.inciDescending.joinToString(", ")}",
+                    text = stringResource(
+                        R.string.soap_inci_list_fmt,
+                        state.soapResult.inciDescending.joinToString(", "),
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -536,7 +592,7 @@ private fun CandleLedgerSection(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Wax Family & Pour Specs", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.candle_wax_family_title), style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -559,9 +615,13 @@ private fun CandleLedgerSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Vessels in Batch", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.candle_vessels_in_batch), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "${state.candleInput.vesselCount} jars × ${state.candleInput.vesselNetFillGrams.roundToInt()} g net fill",
+                        text = stringResource(
+                            R.string.candle_vessels_fill_fmt,
+                            state.candleInput.vesselCount,
+                            state.candleInput.vesselNetFillGrams.roundToInt(),
+                        ),
                         style = SaponiNumericMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -576,7 +636,7 @@ private fun CandleLedgerSection(
                         },
                         modifier = Modifier.testTag("btn_dec_vessels"),
                     ) {
-                        Icon(Icons.Outlined.Remove, contentDescription = "Decrease vessel count")
+                        Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.cd_decrease_vessels))
                     }
                     IconButton(
                         onClick = {
@@ -587,7 +647,7 @@ private fun CandleLedgerSection(
                         },
                         modifier = Modifier.testTag("btn_inc_vessels"),
                     ) {
-                        Icon(Icons.Outlined.Add, contentDescription = "Increase vessel count")
+                        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.cd_increase_vessels))
                     }
                 }
             }
@@ -598,9 +658,13 @@ private fun CandleLedgerSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Per-Vessel Net Fill", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.candle_per_vessel_fill), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        text = "Wax ${state.candleResult.waxPerVesselGrams} g + FO ${state.candleResult.fragrancePerVesselGrams} g / jar",
+                        text = stringResource(
+                            R.string.candle_per_vessel_breakdown_fmt,
+                            state.candleResult.waxPerVesselGrams.toString(),
+                            state.candleResult.fragrancePerVesselGrams.toString(),
+                        ),
                         style = SaponiNumericMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -614,7 +678,7 @@ private fun CandleLedgerSection(
                             )
                         },
                     ) {
-                        Icon(Icons.Outlined.Remove, contentDescription = "Decrease jar fill by 20g")
+                        Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.cd_decrease_jar_fill))
                     }
                     IconButton(
                         onClick = {
@@ -624,7 +688,7 @@ private fun CandleLedgerSection(
                             )
                         },
                     ) {
-                        Icon(Icons.Outlined.Add, contentDescription = "Increase jar fill by 20g")
+                        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.cd_increase_jar_fill))
                     }
                 }
             }
@@ -701,13 +765,13 @@ private fun OilCatalogPickerDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Add Oil / Butter (${OilCatalog.allOils.size})") },
+        title = { Text(stringResource(R.string.dialog_add_oil_title_fmt, OilCatalog.allOils.size)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = query,
                     onValueChange = { query = it },
-                    label = { Text("Search name, INCI, or category") },
+                    label = { Text(stringResource(R.string.label_search_oils)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -727,7 +791,12 @@ private fun OilCatalogPickerDialog(
                             Column(modifier = Modifier.padding(10.dp)) {
                                 Text(spec.name, style = MaterialTheme.typography.titleSmall)
                                 Text(
-                                    text = "${spec.inciName} · SAP ${spec.naohSap} · INS ${spec.ins}",
+                                    text = stringResource(
+                                        R.string.oil_picker_spec_fmt,
+                                        spec.inciName,
+                                        spec.naohSap.toString(),
+                                        spec.ins.toString(),
+                                    ),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -739,7 +808,7 @@ private fun OilCatalogPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(stringResource(R.string.btn_close))
             }
         },
     )

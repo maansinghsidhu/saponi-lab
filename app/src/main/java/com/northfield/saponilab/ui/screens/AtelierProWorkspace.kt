@@ -33,8 +33,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.saponilab.BuildConfig
+import com.northfield.saponilab.R
 import com.northfield.saponilab.domain.model.AppTier
 import com.northfield.saponilab.domain.model.MassUnit
 import com.northfield.saponilab.domain.model.TempUnit
@@ -73,7 +75,13 @@ fun AtelierProWorkspace(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = if (state.entitlement.tier == AppTier.PRO) "Atelier Pro Unlocked" else "SaponiLab Atelier Pro",
+                        text = stringResource(
+                            if (state.entitlement.tier == AppTier.PRO) {
+                                R.string.pro_badge_unlocked
+                            } else {
+                                R.string.pro_badge_title
+                            },
+                        ),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.testTag("txt_pro_tier_badge"),
@@ -132,7 +140,7 @@ fun AtelierProWorkspace(
         ) {
             Icon(Icons.Outlined.Restore, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text("Restore Google Play Purchases")
+            Text(stringResource(R.string.btn_restore_purchases))
         }
 
         if (BuildConfig.DEBUG) {
@@ -147,9 +155,9 @@ fun AtelierProWorkspace(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Debug Pro Preview (QA Only)", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.debug_pro_preview_title), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            text = "Test Gemini SDS scan, branded INCI PDF & cloud sync offline in debug builds.",
+                            text = stringResource(R.string.debug_pro_preview_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -172,7 +180,7 @@ fun AtelierProWorkspace(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Optional Cloud Studio Sync", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.cloud_sync_title), style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = state.cloudSync.statusMessage,
                     style = MaterialTheme.typography.bodyMedium,
@@ -189,14 +197,14 @@ fun AtelierProWorkspace(
                                 .heightIn(min = 48.dp)
                                 .testTag("btn_google_signin"),
                         ) {
-                            Text("Sign In with Google")
+                            Text(stringResource(R.string.btn_google_sign_in))
                         }
                     } else {
                         OutlinedButton(
                             onClick = viewModel::signOutGoogle,
                             modifier = Modifier.heightIn(min = 48.dp),
                         ) {
-                            Text("Sign Out")
+                            Text(stringResource(R.string.btn_sign_out))
                         }
                     }
                     Button(
@@ -208,7 +216,7 @@ fun AtelierProWorkspace(
                     ) {
                         Icon(Icons.Outlined.CloudSync, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
-                        Text("Backup to Cloud")
+                        Text(stringResource(R.string.btn_backup_to_cloud))
                     }
                 }
             }
@@ -223,11 +231,11 @@ fun AtelierProWorkspace(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Studio Preferences", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.prefs_section_title), style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = state.preferences.studioName,
                     onValueChange = viewModel::setStudioName,
-                    label = { Text("Studio / Maker Brand Name") },
+                    label = { Text(stringResource(R.string.label_studio_brand_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -236,14 +244,26 @@ fun AtelierProWorkspace(
                         FilterChip(
                             selected = state.preferences.massUnit == u,
                             onClick = { viewModel.setMassUnit(u) },
-                            label = { Text(if (u == MassUnit.GRAMS) "Grams (g)" else "Ounces (oz)") },
+                            label = {
+                                Text(
+                                    stringResource(
+                                        if (u == MassUnit.GRAMS) R.string.unit_grams else R.string.unit_ounces,
+                                    ),
+                                )
+                            },
                         )
                     }
                     TempUnit.entries.forEach { t ->
                         FilterChip(
                             selected = state.preferences.tempUnit == t,
                             onClick = { viewModel.setTempUnit(t) },
-                            label = { Text(if (t == TempUnit.CELSIUS) "Celsius (°C)" else "Fahrenheit (°F)") },
+                            label = {
+                                Text(
+                                    stringResource(
+                                        if (t == TempUnit.CELSIUS) R.string.unit_celsius else R.string.unit_fahrenheit,
+                                    ),
+                                )
+                            },
                         )
                     }
                 }
@@ -254,9 +274,9 @@ fun AtelierProWorkspace(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.prefs_dynamic_color_title), style = MaterialTheme.typography.titleSmall)
                         Text(
-                            text = "Blend with wallpaper palette instead of Botanical Linen",
+                            text = stringResource(R.string.prefs_dynamic_color_desc),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -271,7 +291,7 @@ fun AtelierProWorkspace(
                 ) {
                     Icon(Icons.Outlined.Policy, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Privacy Policy & Offline Guarantee")
+                    Text(stringResource(R.string.btn_privacy_policy))
                 }
             }
         }

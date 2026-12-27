@@ -28,6 +28,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.northfield.saponilab.MainActivity
+import com.northfield.saponilab.R
 import com.northfield.saponilab.data.local.SaponiDatabase
 import com.northfield.saponilab.domain.model.BatchMode
 import kotlinx.coroutines.Dispatchers
@@ -39,13 +40,14 @@ import kotlin.math.ceil
 
 data class CureWidgetRow(
     val title: String,
-    val badge: String,
+    val subtitle: String,
     val countdownLabel: String,
-    val readyDateLabel: String,
 )
 
 class CureRackWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
+        val headerTitle = context.getString(R.string.widget_cure_rack_label)
+        val emptyPrompt = context.getString(R.string.widget_empty_prompt)
         val rows = withContext(Dispatchers.IO) {
             val batches = runCatching {
                 SaponiDatabase.getInstance(context).savedBatchDao().getActiveCureBatches()
@@ -56,13 +58,19 @@ class CureRackWidget : GlanceAppWidget() {
             batches.take(3).map { b ->
                 val endMs = b.cureStartEpochMs + b.cureDays * 86_400_000L
                 val remainingDays = ceil(((endMs - now).coerceAtLeast(0L)) / 86_400_000.0).toInt()
-                val badge = if (b.mode == BatchMode.CANDLE.name) "CANDLE" else "SOAP"
-                val countdown = if (remainingDays <= 0) "Ready" else "${remainingDays}d left"
+                val badge = context.getString(
+                    if (b.mode == BatchMode.CANDLE.name) R.string.widget_badge_candle else R.string.widget_badge_soap,
+                )
+                val countdown = if (remainingDays <= 0) {
+                    context.getString(R.string.widget_status_ready)
+                } else {
+                    context.getString(R.string.widget_days_left_fmt, remainingDays)
+                }
+                val readyDate = fmt.format(Date(endMs))
                 CureWidgetRow(
                     title = b.title,
-                    badge = badge,
+                    subtitle = context.getString(R.string.widget_ready_date_fmt, badge, readyDate),
                     countdownLabel = countdown,
-                    readyDateLabel = fmt.format(Date(endMs)),
                 )
             }
         }
@@ -73,7 +81,12 @@ class CureRackWidget : GlanceAppWidget() {
         }
 
         provideContent {
-            CureRackContent(rows = rows, launchIntent = launchIntent)
+            CureRackContent(
+                headerTitle = headerTitle,
+                emptyPrompt = emptyPrompt,
+                rows = rows,
+                launchIntent = launchIntent,
+            )
         }
     }
 
@@ -92,6 +105,8 @@ class CureRackWidget : GlanceAppWidget() {
 
 @Composable
 private fun CureRackContent(
+    headerTitle: String,
+    emptyPrompt: String,
     rows: List<CureWidgetRow>,
     launchIntent: Intent,
 ) {
@@ -113,14 +128,14 @@ private fun CureRackContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "SaponiLab Cure Rack",
+                text = headerTitle,
                 style = TextStyle(color = sage, fontSize = 15.sp, fontWeight = FontWeight.Bold),
             )
         }
         Spacer(modifier = GlanceModifier.height(8.dp))
         if (rows.isEmpty()) {
             Text(
-                text = "No active cure batches yet. Tap to start a soap or candle batch timer.",
+                text = emptyPrompt,
                 style = TextStyle(color = ink, fontSize = 12.sp),
             )
         } else {
@@ -139,7 +154,7 @@ private fun CureRackContent(
                             maxLines = 1,
                         )
                         Text(
-                            text = "${row.badge} · Ready ${row.readyDateLabel}",
+                            text = row.subtitle,
                             style = TextStyle(color = sage, fontSize = 11.sp),
                         )
                     }
