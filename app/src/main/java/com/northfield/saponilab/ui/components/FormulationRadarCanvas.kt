@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.northfield.saponilab.R
 import com.northfield.saponilab.domain.model.BarQualityProfile
 import com.northfield.saponilab.domain.model.BatchMode
 import com.northfield.saponilab.domain.model.CandlePerformanceProfile
@@ -75,26 +77,37 @@ fun FormulationRadarCanvasDeck(
     onPourTempOffsetChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val axes = remember(mode, soapProfile, candleProfile) {
-        if (mode == BatchMode.SOAP) {
-            listOf(
-                RadarAxisSpec("Hardness", soapProfile.hardness, 29.0, 54.0),
-                RadarAxisSpec("Cleanse", soapProfile.cleansing, 12.0, 22.0),
-                RadarAxisSpec("Condition", soapProfile.conditioning, 44.0, 69.0),
-                RadarAxisSpec("Bubbly", soapProfile.bubbly, 14.0, 46.0),
-                RadarAxisSpec("Creamy", soapProfile.creamy, 16.0, 48.0),
-                RadarAxisSpec("INS Eq.", soapProfile.insScore, 65.0, 100.0),
-            )
-        } else {
-            listOf(
-                RadarAxisSpec("Cold Throw", candleProfile.coldThrow, 65.0, 100.0),
-                RadarAxisSpec("Hot Throw", candleProfile.hotThrow, 68.0, 100.0),
-                RadarAxisSpec("Melt Pool", candleProfile.meltPoolStability, 70.0, 100.0),
-                RadarAxisSpec("Headroom", candleProfile.scentHeadroom, 15.0, 100.0),
-                RadarAxisSpec("Smooth", candleProfile.surfaceSmoothness, 70.0, 100.0),
-                RadarAxisSpec("Clean Burn", candleProfile.burnCleanliness, 72.0, 100.0),
-            )
-        }
+    val axisHardness = stringResource(R.string.radar_axis_hardness)
+    val axisCleanse = stringResource(R.string.radar_axis_cleanse)
+    val axisCondition = stringResource(R.string.radar_axis_condition)
+    val axisBubbly = stringResource(R.string.radar_axis_bubbly)
+    val axisCreamy = stringResource(R.string.radar_axis_creamy)
+    val axisIns = stringResource(R.string.radar_axis_ins)
+    val axisColdThrow = stringResource(R.string.radar_axis_cold_throw)
+    val axisHotThrow = stringResource(R.string.radar_axis_hot_throw)
+    val axisMeltPool = stringResource(R.string.radar_axis_melt_pool)
+    val axisHeadroom = stringResource(R.string.radar_axis_headroom)
+    val axisSmooth = stringResource(R.string.radar_axis_smooth)
+    val axisCleanBurn = stringResource(R.string.radar_axis_clean_burn)
+
+    val axes = if (mode == BatchMode.SOAP) {
+        listOf(
+            RadarAxisSpec(axisHardness, soapProfile.hardness, 29.0, 54.0),
+            RadarAxisSpec(axisCleanse, soapProfile.cleansing, 12.0, 22.0),
+            RadarAxisSpec(axisCondition, soapProfile.conditioning, 44.0, 69.0),
+            RadarAxisSpec(axisBubbly, soapProfile.bubbly, 14.0, 46.0),
+            RadarAxisSpec(axisCreamy, soapProfile.creamy, 16.0, 48.0),
+            RadarAxisSpec(axisIns, soapProfile.insScore, 65.0, 100.0),
+        )
+    } else {
+        listOf(
+            RadarAxisSpec(axisColdThrow, candleProfile.coldThrow, 65.0, 100.0),
+            RadarAxisSpec(axisHotThrow, candleProfile.hotThrow, 68.0, 100.0),
+            RadarAxisSpec(axisMeltPool, candleProfile.meltPoolStability, 70.0, 100.0),
+            RadarAxisSpec(axisHeadroom, candleProfile.scentHeadroom, 15.0, 100.0),
+            RadarAxisSpec(axisSmooth, candleProfile.surfaceSmoothness, 70.0, 100.0),
+            RadarAxisSpec(axisCleanBurn, candleProfile.burnCleanliness, 72.0, 100.0),
+        )
     }
 
     val animatedValues = axes.map { axis ->
@@ -133,20 +146,22 @@ fun FormulationRadarCanvasDeck(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = if (mode == BatchMode.SOAP) {
-                        "6-Axis Bar Equilibrium"
-                    } else {
-                        "6-Axis Melt-Pool & Throw"
-                    },
+                    text = stringResource(
+                        if (mode == BatchMode.SOAP) R.string.radar_title_soap else R.string.radar_title_candle,
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = if (mode == BatchMode.SOAP) {
-                        "INS ${soapProfile.rawIns.roundToInt()} · Iodine ${soapProfile.rawIodine.roundToInt()}"
+                        stringResource(
+                            R.string.radar_badge_soap_fmt,
+                            soapProfile.rawIns.roundToInt(),
+                            soapProfile.rawIodine.roundToInt(),
+                        )
                     } else {
-                        "Max FO $waxMaxFragrancePct%"
+                        stringResource(R.string.radar_badge_candle_fmt, waxMaxFragrancePct.toString())
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = if (overLimit) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
@@ -260,7 +275,7 @@ fun FormulationRadarCanvasDeck(
 
             if (mode == BatchMode.SOAP) {
                 TactileParameterSlider(
-                    label = "Superfat Buffer",
+                    label = stringResource(R.string.slider_superfat_buffer),
                     valueText = "${superfatPct.roundToInt()}%",
                     value = superfatPct.toFloat(),
                     range = 0f..20f,
@@ -276,7 +291,7 @@ fun FormulationRadarCanvasDeck(
                     },
                 )
                 TactileParameterSlider(
-                    label = "Lye Concentration",
+                    label = stringResource(R.string.slider_lye_concentration),
                     valueText = "${lyeConcentrationPct.roundToInt()}%",
                     value = lyeConcentrationPct.toFloat(),
                     range = 25f..45f,
@@ -293,7 +308,7 @@ fun FormulationRadarCanvasDeck(
                 )
             } else {
                 TactileParameterSlider(
-                    label = "Fragrance Oil Load",
+                    label = stringResource(R.string.slider_fragrance_oil_load),
                     valueText = "${((fragranceLoadPct * 2.0).roundToInt() / 2.0)}%",
                     value = fragranceLoadPct.toFloat(),
                     range = 0f..12f,
@@ -309,7 +324,7 @@ fun FormulationRadarCanvasDeck(
                     },
                 )
                 TactileParameterSlider(
-                    label = "Pour Temp Trim",
+                    label = stringResource(R.string.slider_pour_temp_trim),
                     valueText = if (pourTempOffsetC >= 0) "+$pourTempOffsetC°C" else "$pourTempOffsetC°C",
                     value = pourTempOffsetC.toFloat(),
                     range = -10f..10f,

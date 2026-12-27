@@ -32,7 +32,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.saponilab.R
 import com.northfield.saponilab.domain.model.AppTier
 import com.northfield.saponilab.domain.model.BatchMode
 import com.northfield.saponilab.ui.state.SaponiUiState
@@ -68,26 +70,29 @@ fun CureCogsWorkspace(
                 modifier = Modifier.padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("Batch COGS & Margin Pricing", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.cogs_section_title), style = MaterialTheme.typography.titleMedium)
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     CogsReadout(
-                        label = "Unit COGS",
+                        label = stringResource(R.string.cogs_label_unit),
                         value = "$currency${state.cogsResult.costPerUnit}",
                         testTag = "cogs_unit_cost",
                         modifier = Modifier.weight(1f),
                     )
                     CogsReadout(
-                        label = "Wholesale",
+                        label = stringResource(R.string.cogs_label_wholesale),
                         value = "$currency${state.cogsResult.suggestedWholesalePrice}",
                         testTag = "cogs_wholesale",
                         modifier = Modifier.weight(1f),
                     )
                     CogsReadout(
-                        label = "Retail (${state.cogsResult.retailGrossMarginPct}%)",
+                        label = stringResource(
+                            R.string.cogs_label_retail_fmt,
+                            state.cogsResult.retailGrossMarginPct.toString(),
+                        ),
                         value = "$currency${state.cogsResult.suggestedRetailPrice}",
                         testTag = "cogs_retail",
                         modifier = Modifier.weight(1f),
@@ -102,7 +107,11 @@ fun CureCogsWorkspace(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "Packaging/Unit: $currency${state.packagingCostPerUnit}",
+                        stringResource(
+                            R.string.cogs_packaging_per_unit_fmt,
+                            currency,
+                            state.packagingCostPerUnit.toString(),
+                        ),
                         style = SaponiNumericMedium,
                         modifier = Modifier.weight(1f),
                     )
@@ -110,13 +119,19 @@ fun CureCogsWorkspace(
                         IconButton(
                             onClick = { viewModel.updateCogsInputs(packagingCostPerUnit = state.packagingCostPerUnit - 0.25) },
                         ) {
-                            Icon(Icons.Outlined.Remove, contentDescription = "Decrease packaging cost")
+                            Icon(
+                                Icons.Outlined.Remove,
+                                contentDescription = stringResource(R.string.cd_decrease_packaging),
+                            )
                         }
                         IconButton(
                             onClick = { viewModel.updateCogsInputs(packagingCostPerUnit = state.packagingCostPerUnit + 0.25) },
                             modifier = Modifier.testTag("btn_inc_packaging"),
                         ) {
-                            Icon(Icons.Outlined.Add, contentDescription = "Increase packaging cost")
+                            Icon(
+                                Icons.Outlined.Add,
+                                contentDescription = stringResource(R.string.cd_increase_packaging),
+                            )
                         }
                     }
                 }
@@ -127,7 +142,11 @@ fun CureCogsWorkspace(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "Studio Labor & Overhead: $currency${state.laborOverheadTotal}",
+                        stringResource(
+                            R.string.cogs_labor_overhead_fmt,
+                            currency,
+                            state.laborOverheadTotal.toString(),
+                        ),
                         style = SaponiNumericMedium,
                         modifier = Modifier.weight(1f),
                     )
@@ -135,18 +154,29 @@ fun CureCogsWorkspace(
                         IconButton(
                             onClick = { viewModel.updateCogsInputs(laborOverhead = state.laborOverheadTotal - 2.0) },
                         ) {
-                            Icon(Icons.Outlined.Remove, contentDescription = "Decrease labor cost")
+                            Icon(
+                                Icons.Outlined.Remove,
+                                contentDescription = stringResource(R.string.cd_decrease_labor),
+                            )
                         }
                         IconButton(
                             onClick = { viewModel.updateCogsInputs(laborOverhead = state.laborOverheadTotal + 2.0) },
                         ) {
-                            Icon(Icons.Outlined.Add, contentDescription = "Increase labor cost")
+                            Icon(
+                                Icons.Outlined.Add,
+                                contentDescription = stringResource(R.string.cd_increase_labor),
+                            )
                         }
                     }
                 }
 
                 Text(
-                    "Retail Markup: ${state.retailMultiplier}x  ·  Batch Profit: $currency${state.cogsResult.retailProfitPerBatch}",
+                    stringResource(
+                        R.string.cogs_markup_profit_fmt,
+                        state.retailMultiplier.toString(),
+                        currency,
+                        state.cogsResult.retailProfitPerBatch.toString(),
+                    ),
                     style = SaponiNumericMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -172,19 +202,21 @@ fun CureCogsWorkspace(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Cure Rack Countdown (${state.savedBatches.size})", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.cure_rack_title_fmt, state.savedBatches.size),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Button(
                         onClick = viewModel::saveCurrentBatch,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text("Log Batch")
+                        Text(stringResource(R.string.btn_log_batch))
                     }
                 }
 
                 if (state.savedBatches.isEmpty()) {
                     Text(
-                        text = "No saved batches on the cure rack yet. Save your active formula to start " +
-                            "a soap or candle cure countdown and update the Home Screen Widget.",
+                        text = stringResource(R.string.cure_rack_empty_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -214,8 +246,14 @@ fun CureCogsWorkspace(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(batch.title, style = MaterialTheme.typography.titleSmall)
-                                        val summary = "${batch.mode} · Ready $readyDate ($daysLeft d left) · " +
-                                            "$currency${batch.unitCogs}/unit"
+                                        val summary = stringResource(
+                                            R.string.cure_batch_summary_fmt,
+                                            batch.mode,
+                                            readyDate,
+                                            daysLeft,
+                                            currency,
+                                            batch.unitCogs.toString(),
+                                        )
                                         Text(
                                             text = summary,
                                             style = MaterialTheme.typography.bodyMedium,
@@ -223,7 +261,10 @@ fun CureCogsWorkspace(
                                         )
                                     }
                                     IconButton(onClick = { batchPendingDeleteId = batch.id }) {
-                                        Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete ${batch.title}")
+                                        Icon(
+                                            Icons.Outlined.DeleteOutline,
+                                            contentDescription = stringResource(R.string.cd_delete_batch_fmt, batch.title),
+                                        )
                                     }
                                 }
                                 LinearProgressIndicator(
@@ -232,7 +273,7 @@ fun CureCogsWorkspace(
                                 )
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     OutlinedButton(onClick = { viewModel.loadSavedBatch(batch) }) {
-                                        Text("Open in Ledger")
+                                        Text(stringResource(R.string.btn_open_in_ledger))
                                     }
                                 }
                             }
@@ -256,16 +297,15 @@ fun CureCogsWorkspace(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Multi-Batch Cost Comparison", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.cogs_multi_batch_title), style = MaterialTheme.typography.titleMedium)
                     if (state.entitlement.tier != AppTier.PRO) {
-                        Icon(Icons.Outlined.Lock, contentDescription = "Pro feature")
+                        Icon(Icons.Outlined.Lock, contentDescription = stringResource(R.string.cd_pro_feature))
                     }
                 }
 
                 if (state.entitlement.tier != AppTier.PRO) {
                     Text(
-                        text = "Unlock Atelier Pro to compare unit COGS, wholesale profit, and cure " +
-                            "turnover across all saved soap and candle batches side by side.",
+                        text = stringResource(R.string.cogs_multi_batch_upsell),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -273,23 +313,29 @@ fun CureCogsWorkspace(
                         onClick = { viewModel.selectTab(StudioTab.ATELIER_PRO) },
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
-                        Text("Explore Atelier Pro")
+                        Text(stringResource(R.string.btn_explore_atelier_pro))
                     }
                 } else if (state.savedBatches.isEmpty()) {
                     Text(
-                        text = "Save two or more batches to compare unit COGS and batch yield.",
+                        text = stringResource(R.string.cogs_multi_batch_empty),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 } else {
                     state.savedBatches.take(6).forEach { b ->
-                        val marginLabel = if (b.mode == BatchMode.CANDLE.name) "Candle" else "Soap"
+                        val marginLabel = stringResource(
+                            if (b.mode == BatchMode.CANDLE.name) R.string.mode_label_candle else R.string.mode_label_soap,
+                        )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text("${b.title} ($marginLabel)", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                             Text(
-                                "$currency${b.unitCogs}/u · ${b.unitCount}u",
+                                "${b.title} ($marginLabel)",
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                stringResource(R.string.cogs_compare_unit_fmt, currency, b.unitCogs.toString(), b.unitCount),
                                 style = SaponiNumericMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )
@@ -303,8 +349,8 @@ fun CureCogsWorkspace(
     batchPendingDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { batchPendingDeleteId = null },
-            title = { Text("Remove Saved Batch?") },
-            text = { Text("Delete '${target.title}' from the local cure rack? This action cannot be undone.") },
+            title = { Text(stringResource(R.string.dialog_remove_batch_title)) },
+            text = { Text(stringResource(R.string.dialog_remove_batch_body_fmt, target.title)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -312,12 +358,12 @@ fun CureCogsWorkspace(
                         batchPendingDeleteId = null
                     },
                 ) {
-                    Text("Delete")
+                    Text(stringResource(R.string.btn_delete))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { batchPendingDeleteId = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.btn_cancel))
                 }
             },
         )
