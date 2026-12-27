@@ -56,10 +56,10 @@ class IfraSdsParserService(private val context: Context) {
         val schema = Schema.obj(
             properties = mapOf(
                 "supplierOrFragranceName" to Schema.string("Product or fragrance name"),
-                "ifraCategory5aMaxPct" to Schema.number("Max % allowed in IFRA Category 9 / rinse-off soap"),
-                "candleMaxPct" to Schema.number("Max % allowed in candles / IFRA Category 12"),
+                "ifraCategory5aMaxPct" to Schema.double("Max % allowed in IFRA Category 9 / rinse-off soap"),
+                "candleMaxPct" to Schema.double("Max % allowed in candles / IFRA Category 12"),
                 "flashPointC" to Schema.integer("Closed-cup flashpoint in degrees Celsius"),
-                "costPerGram" to Schema.number("Unit cost per gram in studio currency"),
+                "costPerGram" to Schema.double("Unit cost per gram in studio currency"),
                 "notes" to Schema.string("Short compliance or vanillin discoloration note"),
             ),
         )
