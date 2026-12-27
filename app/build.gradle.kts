@@ -152,7 +152,7 @@ dependencies {
     debugImplementation(libs.firebase.appcheck.debug)
 
     implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play-services-auth)
+    implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
 
     implementation(libs.kotlinx.serialization.json)
