@@ -1,11 +1,13 @@
-# Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
+# Kotlinx Serialization & Enums (R8 Full Mode)
+-keepattributes *Annotation*, InnerClasses, Signature, Exceptions, EnclosingMethod
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
 -keep,includedescriptorclasses class com.northfield.saponilab.**$$serializer { *; }
 -keepclassmembers class com.northfield.saponilab.** { *** Companion; }
 -keepclasseswithmembers class com.northfield.saponilab.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep enum com.northfield.saponilab.** { *; }
+-keepclassmembers enum com.northfield.saponilab.** { *; }
 
 # Room Database
 -keep class * extends androidx.room.RoomDatabase { *; }
@@ -21,7 +23,6 @@
 -keep class com.google.firebase.auth.** { *; }
 -keep class com.google.firebase.firestore.** { *; }
 -keep class com.google.firebase.appcheck.** { *; }
--keepattributes Signature,Exceptions
 
 # Jetpack Glance Widgets & Quick Settings Tile
 -keep class com.northfield.saponilab.widget.** { *; }

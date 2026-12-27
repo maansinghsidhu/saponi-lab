@@ -1,0 +1,50 @@
+appId: com.northfield.saponilab
+---
+- launchApp:
+    clearState: true
+- assertVisible: "SaponiLab"
+- assertVisible: "Botanical Formulation Ledger"
+- assertVisible:
+    id: "metric_primary_lye"
+- scrollUntilVisible:
+    element:
+      id: "formulation_radar_canvas"
+    direction: DOWN
+- assertVisible:
+    id: "formulation_radar_canvas"
+- takeScreenshot: "maestro-artifacts/01-soap-radar-cold-start"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_oil"
+    direction: DOWN
+- tapOn:
+    id: "btn_add_oil"
+- assertVisible:
+    id: "input_oil_search"
+- tapOn:
+    id: "input_oil_search"
+- inputText: "Avocado"
+- hideKeyboard
+- tapOn:
+    id: "pick_oil_avocado"
+- scrollUntilVisible:
+    element:
+      id: "chip_lye_hybrid"
+    direction: DOWN
+- tapOn:
+    id: "chip_lye_hybrid"
+- scrollUntilVisible:
+    element:
+      text: "Dual-Lye Split:.*"
+    direction: UP
+- assertVisible:
+    text: "Dual-Lye Split:.*"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_batch"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_batch"
+- assertVisible:
+    id: "status_banner"
+- takeScreenshot: "maestro-artifacts/01-soap-saved-hybrid"

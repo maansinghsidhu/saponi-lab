@@ -277,32 +277,37 @@ class BillingEntitlementRepository(
                 .setProductType(BillingClient.ProductType.SUBS)
                 .build(),
         ) { subsResult, subsPurchases ->
-            if (subsResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                collected += subsPurchases
-            }
             billingClient.queryPurchasesAsync(
                 QueryPurchasesParams.newBuilder()
                     .setProductType(BillingClient.ProductType.INAPP)
                     .build(),
             ) { inAppResult, inAppPurchases ->
-                if (inAppResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val bothSucceeded = subsResult.responseCode == BillingClient.BillingResponseCode.OK &&
+                    inAppResult.responseCode == BillingClient.BillingResponseCode.OK
+                if (bothSucceeded) {
+                    collected += subsPurchases
                     collected += inAppPurchases
+                    handlePurchaseList(collected, fromUserAction = userRequested)
+                } else if (userRequested) {
+                    _state.update {
+                        it.copy(statusMessage = "Unable to verify Play purchases right now; keeping current status.")
+                    }
                 }
-                handlePurchaseList(collected, fromUserAction = userRequested)
             }
         }
     }
 
     private fun handlePurchaseList(purchases: List<Purchase>, fromUserAction: Boolean) {
-        val purchased = purchases.firstOrNull { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+        val purchasedItems = purchases.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+        val purchased = purchasedItems.firstOrNull()
         val pending = purchases.any { it.purchaseState == Purchase.PurchaseState.PENDING }
 
         if (purchased != null) {
             hasPlayPurchase = true
             activePlayProductId = purchased.products.firstOrNull()
-            if (!purchased.isAcknowledged) {
+            purchasedItems.filter { !it.isAcknowledged }.forEach { item ->
                 val ackParams = AcknowledgePurchaseParams.newBuilder()
-                    .setPurchaseToken(purchased.purchaseToken)
+                    .setPurchaseToken(item.purchaseToken)
                     .build()
                 billingClient.acknowledgePurchase(ackParams) { }
             }

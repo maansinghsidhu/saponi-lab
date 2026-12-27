@@ -106,20 +106,29 @@ class IfraSdsParserService(private val context: Context) {
     }
 
     private fun loadScaledBitmap(uri: Uri): Bitmap? = runCatching {
+        val boundsOpts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use { stream ->
-            val raw = BitmapFactory.decodeStream(stream) ?: return@use null
-            val maxDim = 1280
-            val scale = minOf(maxDim.toFloat() / raw.width, maxDim.toFloat() / raw.height, 1f)
-            if (scale < 1f) {
-                Bitmap.createScaledBitmap(
-                    raw,
-                    (raw.width * scale).roundToInt().coerceAtLeast(1),
-                    (raw.height * scale).roundToInt().coerceAtLeast(1),
-                    true,
-                )
-            } else {
-                raw
-            }
+            BitmapFactory.decodeStream(stream, null, boundsOpts)
+        }
+        val maxDim = 1280
+        var sampleSize = 1
+        while (boundsOpts.outWidth / sampleSize > maxDim * 2 || boundsOpts.outHeight / sampleSize > maxDim * 2) {
+            sampleSize *= 2
+        }
+        val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+        val raw = context.contentResolver.openInputStream(uri)?.use { stream ->
+            BitmapFactory.decodeStream(stream, null, decodeOpts)
+        } ?: return@runCatching null
+        val scale = minOf(maxDim.toFloat() / raw.width, maxDim.toFloat() / raw.height, 1f)
+        if (scale < 1f) {
+            Bitmap.createScaledBitmap(
+                raw,
+                (raw.width * scale).roundToInt().coerceAtLeast(1),
+                (raw.height * scale).roundToInt().coerceAtLeast(1),
+                true,
+            )
+        } else {
+            raw
         }
     }.getOrNull()
 

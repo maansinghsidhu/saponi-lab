@@ -51,6 +51,10 @@ class BatchExportCodecAndParserTest {
         assertTrue(decoded is ImportResult.Success)
         assertEquals("Lavandin Castile", (decoded as ImportResult.Success).batches.first().title)
 
+        val badIdJson = encoded.replace("\"b-1\"", "\"../../users/evil/doc\"")
+        val badIdDecoded = BatchExportCodec.importFromJson(badIdJson) as ImportResult.Success
+        assertFalse(badIdDecoded.batches.first().id.contains("/"))
+
         val oversized = "a".repeat(BatchExportCodec.MAX_IMPORT_BYTES + 128)
         val rejected = BatchExportCodec.importFromJson(oversized)
         assertTrue(rejected is ImportResult.Failure)

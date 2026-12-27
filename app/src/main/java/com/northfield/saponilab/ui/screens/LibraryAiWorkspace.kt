@@ -34,7 +34,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,12 +56,12 @@ fun LibraryAiWorkspace(
     onSharePdfFile: (File) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showImportDialog by remember { mutableStateOf(false) }
-    var importPayload by remember { mutableStateOf("") }
-    var customName by remember { mutableStateOf("") }
-    var customInci by remember { mutableStateOf("") }
-    var customSapText by remember { mutableStateOf("0.135") }
-    var customCostText by remember { mutableStateOf("18.50") }
+    var showImportDialog by rememberSaveable { mutableStateOf(false) }
+    var importPayload by rememberSaveable { mutableStateOf("") }
+    var customName by rememberSaveable { mutableStateOf("") }
+    var customInci by rememberSaveable { mutableStateOf("") }
+    var customSapText by rememberSaveable { mutableStateOf("0.135") }
+    var customCostText by rememberSaveable { mutableStateOf("18.50") }
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),

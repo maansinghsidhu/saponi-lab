@@ -1,0 +1,43 @@
+appId: com.northfield.saponilab
+---
+- launchApp:
+    clearState: true
+- assertVisible: "SaponiLab"
+- tapOn:
+    id: "mode_candle"
+- assertVisible:
+    id: "metric_net_wax"
+- assertVisible:
+    id: "metric_fragrance_oil"
+- scrollUntilVisible:
+    element:
+      id: "chip_wax_igi_6006"
+    direction: DOWN
+- tapOn:
+    id: "chip_wax_igi_6006"
+- scrollUntilVisible:
+    element:
+      id: "btn_inc_vessels"
+    direction: DOWN
+- tapOn:
+    id: "btn_inc_vessels"
+- takeScreenshot: "maestro-artifacts/02-candle-parasoy-6006"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_batch"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_batch"
+- tapOn:
+    id: "nav_cure_cogs"
+- assertVisible:
+    id: "cogs_unit_cost"
+- assertVisible:
+    id: "cogs_retail"
+- scrollUntilVisible:
+    element:
+      id: "btn_inc_packaging"
+    direction: DOWN
+- tapOn:
+    id: "btn_inc_packaging"
+- takeScreenshot: "maestro-artifacts/02-candle-cure-cogs"

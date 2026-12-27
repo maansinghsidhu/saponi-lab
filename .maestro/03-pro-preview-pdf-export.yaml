@@ -1,0 +1,49 @@
+appId: com.northfield.saponilab
+---
+- launchApp:
+    clearState: true
+- assertVisible: "SaponiLab"
+- tapOn:
+    id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "txt_pro_tier_badge"
+    direction: UP
+- assertVisible: "Atelier Pro Unlocked"
+- takeScreenshot: "maestro-artifacts/03-atelier-pro-unlocked"
+- tapOn:
+    id: "nav_library"
+- scrollUntilVisible:
+    element:
+      id: "btn_scan_sds"
+    direction: DOWN
+- tapOn:
+    id: "btn_scan_sds"
+- extendedWaitUntil:
+    visible:
+      id: "txt_ai_parse_result"
+    timeout: 6000
+- assertVisible:
+    id: "txt_ai_parse_result"
+- takeScreenshot: "maestro-artifacts/03-gemini-ifra-sds-parsed"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf"
+    direction: UP
+- tapOn:
+    id: "btn_export_pdf"
+- waitForAnimationToEnd
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "txt_last_pdf"
+    timeout: 6000
+- assertVisible:
+    id: "txt_last_pdf"
+- takeScreenshot: "maestro-artifacts/03-branded-inci-pdf-ready"

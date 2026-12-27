@@ -27,12 +27,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.northfield.saponilab.data.local.SavedBatchEntity
 import com.northfield.saponilab.domain.model.AppTier
 import com.northfield.saponilab.domain.model.BatchMode
 import com.northfield.saponilab.ui.state.SaponiUiState
@@ -51,7 +51,8 @@ fun CureCogsWorkspace(
     viewModel: SaponiViewModel,
     modifier: Modifier = Modifier,
 ) {
-    var batchPendingDelete by remember { mutableStateOf<SavedBatchEntity?>(null) }
+    var batchPendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val batchPendingDelete = state.savedBatches.firstOrNull { it.id == batchPendingDeleteId }
     val currency = state.preferences.currencySymbol
 
     Column(
@@ -73,12 +74,23 @@ fun CureCogsWorkspace(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    CogsReadout("Unit COGS", "$currency${state.cogsResult.costPerUnit}", "cogs_unit_cost")
-                    CogsReadout("Wholesale", "$currency${state.cogsResult.suggestedWholesalePrice}", "cogs_wholesale")
+                    CogsReadout(
+                        label = "Unit COGS",
+                        value = "$currency${state.cogsResult.costPerUnit}",
+                        testTag = "cogs_unit_cost",
+                        modifier = Modifier.weight(1f),
+                    )
+                    CogsReadout(
+                        label = "Wholesale",
+                        value = "$currency${state.cogsResult.suggestedWholesalePrice}",
+                        testTag = "cogs_wholesale",
+                        modifier = Modifier.weight(1f),
+                    )
                     CogsReadout(
                         label = "Retail (${state.cogsResult.retailGrossMarginPct}%)",
                         value = "$currency${state.cogsResult.suggestedRetailPrice}",
                         testTag = "cogs_retail",
+                        modifier = Modifier.weight(1f),
                     )
                 }
 
@@ -92,6 +104,7 @@ fun CureCogsWorkspace(
                     Text(
                         "Packaging/Unit: $currency${state.packagingCostPerUnit}",
                         style = SaponiNumericMedium,
+                        modifier = Modifier.weight(1f),
                     )
                     Row {
                         IconButton(
@@ -116,6 +129,7 @@ fun CureCogsWorkspace(
                     Text(
                         "Studio Labor & Overhead: $currency${state.laborOverheadTotal}",
                         style = SaponiNumericMedium,
+                        modifier = Modifier.weight(1f),
                     )
                     Row {
                         IconButton(
@@ -208,7 +222,7 @@ fun CureCogsWorkspace(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }
-                                    IconButton(onClick = { batchPendingDelete = batch }) {
+                                    IconButton(onClick = { batchPendingDeleteId = batch.id }) {
                                         Icon(Icons.Outlined.DeleteOutline, contentDescription = "Delete ${batch.title}")
                                     }
                                 }
@@ -288,21 +302,21 @@ fun CureCogsWorkspace(
 
     batchPendingDelete?.let { target ->
         AlertDialog(
-            onDismissRequest = { batchPendingDelete = null },
+            onDismissRequest = { batchPendingDeleteId = null },
             title = { Text("Remove Saved Batch?") },
             text = { Text("Delete '${target.title}' from the local cure rack? This action cannot be undone.") },
             confirmButton = {
                 TextButton(
                     onClick = {
                         viewModel.deleteSavedBatch(target.id)
-                        batchPendingDelete = null
+                        batchPendingDeleteId = null
                     },
                 ) {
                     Text("Delete")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { batchPendingDelete = null }) {
+                TextButton(onClick = { batchPendingDeleteId = null }) {
                     Text("Cancel")
                 }
             },
@@ -315,8 +329,9 @@ private fun CogsReadout(
     label: String,
     value: String,
     testTag: String,
+    modifier: Modifier = Modifier,
 ) {
-    Column {
+    Column(modifier = modifier.padding(end = 4.dp)) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
