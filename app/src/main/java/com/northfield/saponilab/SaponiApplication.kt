@@ -2,8 +2,8 @@ package com.northfield.saponilab
 
 import android.app.Application
 import com.google.firebase.FirebaseApp
+import com.google.firebase.appcheck.AppCheckProviderFactory
 import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 
 class SaponiApplication : Application() {
@@ -12,11 +12,15 @@ class SaponiApplication : Application() {
         runCatching {
             if (FirebaseApp.getApps(this).isNotEmpty()) {
                 val appCheck = FirebaseAppCheck.getInstance()
-                val factory = if (BuildConfig.DEBUG) {
-                    DebugAppCheckProviderFactory.getInstance()
-                } else {
-                    PlayIntegrityAppCheckProviderFactory.getInstance()
-                }
+                val factory =
+                    if (BuildConfig.DEBUG) {
+                        val cls = Class.forName(
+                            "com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory",
+                        )
+                        cls.getMethod("getInstance").invoke(null) as AppCheckProviderFactory
+                    } else {
+                        PlayIntegrityAppCheckProviderFactory.getInstance()
+                    }
                 appCheck.installAppCheckProviderFactory(factory)
             }
         }
