@@ -1,0 +1,9 @@
+SaponiLab, zanaatkar sabun üreticileri ve mum yapımcıları için çevrimdışı formülasyon defteridir.
+
+ÖZELLİKLER:
+- 85+ yağ üzerinde NaOH, KOH ve ikili sabunlaşma, 6 eksenli kalite radarı.
+- 14+ mum türü için koku oranı ve döküm sıcaklığı rehberi.
+- Ana ekran Glance widget'ları ile olgunlaşma sayacı.
+- Parti maliyet hesaplama, kâr marjları ve CSV/JSON dışa aktarma.
+- Atelier Pro (isteğe bağlı): Yapay zeka SDS tarayıcı, INCI PDF ve Firestore senkronizasyonu.
+- %100 çevrimdışı öncelikli gizlilik garantisi, reklamsız.

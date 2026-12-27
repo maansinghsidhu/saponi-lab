@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">SaponiLab 熟成ラック</string>
+    <string name="widget_cure_rack_desc">ホーム画面に石鹸とキャンドルの熟成カウントダウンを表示します。</string>
+    <string name="tile_fresh_batch_label">新しいバッチタイマー</string>
+    <string name="shortcut_new_soap_short">新しい石鹸</string>
+    <string name="shortcut_new_soap_long">新しい苛性ソーダ石鹸バッチ</string>
+    <string name="shortcut_new_candle_short">新しいキャンドル</string>
+    <string name="shortcut_new_candle_long">新しいキャンドル注ぎ</string>
+</resources>

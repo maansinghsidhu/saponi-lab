@@ -1,0 +1,62 @@
+build:
+  maxIssues: 0
+  excludeCorrectable: false
+
+config:
+  validation: true
+
+complexity:
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 20
+    ignoreAnnotated: ['Composable']
+  LargeClass:
+    active: true
+    threshold: 850
+  LongMethod:
+    active: true
+    threshold: 85
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    active: true
+    functionThreshold: 18
+    constructorThreshold: 18
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 35
+    thresholdInClasses: 60
+    thresholdInObjects: 25
+  NestedBlockDepth:
+    active: true
+    threshold: 5
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    active: true
+    constantPattern: '[A-Z][_A-Z0-9]*'
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 140
+    ignoreAnnotated: ['Preview']
+  ReturnCount:
+    active: true
+    max: 4
+    excludeGuardClauses: true
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated: ['Preview']
+  WildcardImport:
+    active: true
+
+potential-bugs:
+  ImplicitDefaultLocale:
+    active: false

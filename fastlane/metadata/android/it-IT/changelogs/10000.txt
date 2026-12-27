@@ -1,0 +1,1 @@
+Rilascio iniziale di SaponiLab v1.0.0 con calcolo saponi e candele e monitoraggio stagionatura.

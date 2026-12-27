@@ -1,0 +1,9 @@
+SaponiLab est le carnet d'apothicaire pour savonniers et ciriers. Précision de saponification et formulation de bougies.
+
+FONCTIONS :
+- Saponification NaOH, KOH et double sur 85+ huiles avec radar qualité 6 axes.
+- Calcul de parfum et température de cires (14+ familles).
+- Suivi de cure avec widgets Glance.
+- Coûts de lots COGS et export CSV/JSON.
+- Atelier Pro optionnel : scanner IA, PDF INCI et synchro Firestore.
+- 100% hors-ligne, sans pub.

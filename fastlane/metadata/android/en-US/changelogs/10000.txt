@@ -1,0 +1,1 @@
+Initial release of SaponiLab v1.0.0 featuring advanced soap lye calculations, candle formulation, offline cure tracking, and zero ads.

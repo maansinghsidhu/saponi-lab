@@ -1,0 +1,1 @@
+Erste Version von SaponiLab v1.0.0 mit Seifen- und Kerzenberechnung sowie Reifetage-Tracking.

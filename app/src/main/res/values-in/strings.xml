@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">Rak Pengawetan SaponiLab</string>
+    <string name="widget_cure_rack_desc">Menampilkan hitung mundur pengawetan sabun dan lilin di layar beranda.</string>
+    <string name="tile_fresh_batch_label">Pengatur Waktu Batch Baru</string>
+    <string name="shortcut_new_soap_short">Sabun Baru</string>
+    <string name="shortcut_new_soap_long">Batch Sabun Soda Baru</string>
+    <string name="shortcut_new_candle_short">Lilin Baru</string>
+    <string name="shortcut_new_candle_long">Tuangan Lilin Baru</string>
+</resources>

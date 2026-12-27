@@ -1,0 +1,9 @@
+SaponiLab es el cuaderno de botica definitivo para artesanos del jabón y las velas. Combina cálculos precisos de saponificación con formulación de velas.
+
+CARACTERÍSTICAS:
+- Saponificación en frío y caliente NaOH, KOH y dual en más de 85 aceites con radar de calidad de 6 ejes y control de sobreengrasado.
+- Carga de fragancia para velas, escalado multi-recipiente y temperaturas de vertido en más de 14 ceras.
+- Rastreador de curado con widgets de Glance y azulejos de ajustes rápidos.
+- Costes de lote COGS, márgenes de venta y exportación a CSV y JSON.
+- Atelier Pro opcional: escáner SDS/IFRA con IA, hojas INCI en PDF y sincronización Firestore.
+- 100% sin conexión, sin anuncios y sin registros forzados.

@@ -1,0 +1,9 @@
+SaponiLab è il registro di bottega per saponifici artigianali e produttori di candele. Saponificazione precisa e formule per candele.
+
+CARATTERISTICHE:
+- Saponificazione NaOH, KOH e doppia su 85+ oli con radar di qualità a 6 assi.
+- Carico fragranza e temperature di colata per 14+ cere.
+- Tracker di stagionatura con widget Glance.
+- Costi di lotto COGS ed esportazione CSV/JSON.
+- Atelier Pro opzionale: scanner IA, PDF INCI e sync Firestore.
+- 100% offline, senza pubblicità.

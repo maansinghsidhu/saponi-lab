@@ -1,0 +1,9 @@
+SaponiLab is the ultimate offline apothecary ledger designed for artisan soap makers and candle crafters. Engineered for absolute precision, SaponiLab combines advanced saponification calculations with multi-vessel candle formulation.
+
+KEY FEATURES:
+- Cold and hot-process NaOH, KOH, and dual-lye saponification across 85+ base oils with a 6-axis bar quality radar (hardness, cleansing, conditioning, bubbly, creamy, iodine) and adjustable superfat/water discounts.
+- Candle fragrance load calculation (W = T / (1 + f)), multi-vessel scaling, and pour temperature guidelines across 14+ wax families (soy, beeswax, paraffin, coconut, palm).
+- Cure rack countdown tracker with Home Screen Glance Widgets and Quick Settings Tiles to monitor curing batches.
+- Batch COGS unit cost breakdown, wholesale and retail margin pricing, and flexible export to CSV, JSON, and printable bench cards.
+- Optional Atelier Pro ($3.99/mo, $24.99/yr, $49.99 lifetime): Gemini 2.5 Flash SDS/IFRA fragrance sheet scanner, branded studio INCI PDF formulation sheets, and secure multi-device Firestore sync.
+- 100% offline-first privacy guarantee with zero ads and zero forced login.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">SaponiLab 熟成ラック</string>
+    <string name="widget_cure_rack_desc">홈 화면에서 비누 및 캔들 숙성 카운트다운을 표시합니다.</string>
+    <string name="tile_fresh_batch_label">새 배치 타이머</string>
+    <string name="shortcut_new_soap_short">새 비누</string>
+    <string name="shortcut_new_soap_long">새 가성소다 비누 배치</string>
+    <string name="shortcut_new_candle_short">새 캔들</string>
+    <string name="shortcut_new_candle_long">새 캔들 부어주기</string>
+</resources>

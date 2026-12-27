@@ -1,0 +1,9 @@
+SaponiLab adalah buku catatan apoteker offline untuk pembuat sabun dan lilin artisan. Menggabungkan saponifikasi dan formulasi lilin.
+
+FITUR UTAMA:
+- Saponifikasi NaOH, KOH, dan ganda pada 85+ minyak dengan radar kualitas 6 sumbu.
+- Beban pewangi lilin dan suhu tuang pada 14+ jenis lilin.
+- Pelacak hitung mundur curing dengan widget Glance layar utama.
+- Biaya batch COGS, margin laba, dan ekspor CSV/JSON.
+- Atelier Pro opsional: pemindai dokumen AI, lembar PDF INCI, dan sinkronisasi Firestore.
+- 100% offline, tanpa iklan, dan tanpa login paksa.

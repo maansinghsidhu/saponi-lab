@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_cure_rack_label">SaponiLab क्यूर रैक</string>
+    <string name="widget_cure_rack_desc">होम स्क्रीन पर सक्रिय साबुन और मोमबत्ती क्योर काउंटडाउन दिखाता है।</string>
+    <string name="tile_fresh_batch_label">नया बैच 타이머 / 타이머</string>
+    <string name="shortcut_new_soap_short">नया साबुन</string>
+    <string name="shortcut_new_soap_long">नया कास्टिक सोडा साबुन बैच</string>
+    <string name="shortcut_new_candle_short">नई मोमबत्ती</string>
+    <string name="shortcut_new_candle_long">नई मोमबत्ती पौर</string>
+</resources>
