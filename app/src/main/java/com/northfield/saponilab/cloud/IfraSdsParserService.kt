@@ -14,6 +14,7 @@ import com.google.firebase.ai.type.generationConfig
 import com.northfield.saponilab.domain.model.IfraParseResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlin.math.roundToInt
@@ -41,7 +42,9 @@ class IfraSdsParserService(private val context: Context) {
     ): IfraParseResult = withContext(Dispatchers.IO) {
         val firebaseReady = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
         if (firebaseReady) {
-            val remote = runCatching { invokeGemini25Flash(rawNotesOrText, imageUri) }.getOrNull()
+            val remote = withTimeoutOrNull(4_500L) {
+                runCatching { invokeGemini25Flash(rawNotesOrText, imageUri) }.getOrNull()
+            }
             if (remote != null) {
                 return@withContext remote
             }

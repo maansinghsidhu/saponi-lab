@@ -28,7 +28,11 @@ appId: com.northfield.saponilab
 - extendedWaitUntil:
     visible:
       id: "txt_ai_parse_result"
-    timeout: 6000
+    timeout: 12000
+- scrollUntilVisible:
+    element:
+      id: "txt_ai_parse_result"
+    direction: DOWN
 - assertVisible:
     id: "txt_ai_parse_result"
 - takeScreenshot: "maestro-artifacts/03-gemini-ifra-sds-parsed"
