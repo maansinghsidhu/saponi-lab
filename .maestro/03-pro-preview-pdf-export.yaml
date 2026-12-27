@@ -9,12 +9,14 @@ appId: com.northfield.saponilab
     element:
       id: "switch_debug_pro_preview"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "switch_debug_pro_preview"
 - scrollUntilVisible:
     element:
       id: "txt_pro_tier_badge"
     direction: UP
+    centerElement: true
 - assertVisible: "Atelier Pro Unlocked"
 - takeScreenshot: "maestro-artifacts/03-atelier-pro-unlocked"
 - tapOn:
@@ -23,16 +25,18 @@ appId: com.northfield.saponilab
     element:
       id: "btn_scan_sds"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "btn_scan_sds"
 - extendedWaitUntil:
     visible:
-      id: "txt_ai_parse_result"
+      id: "status_banner"
     timeout: 12000
 - scrollUntilVisible:
     element:
       id: "txt_ai_parse_result"
     direction: DOWN
+    centerElement: true
 - assertVisible:
     id: "txt_ai_parse_result"
 - takeScreenshot: "maestro-artifacts/03-gemini-ifra-sds-parsed"
@@ -40,6 +44,7 @@ appId: com.northfield.saponilab
     element:
       id: "btn_export_pdf"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "btn_export_pdf"
 - waitForAnimationToEnd

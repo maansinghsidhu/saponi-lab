@@ -10,6 +10,7 @@ appId: com.northfield.saponilab
     element:
       id: "formulation_radar_canvas"
     direction: DOWN
+    centerElement: true
 - assertVisible:
     id: "formulation_radar_canvas"
 - takeScreenshot: "maestro-artifacts/01-soap-radar-cold-start"
@@ -17,6 +18,7 @@ appId: com.northfield.saponilab
     element:
       id: "btn_add_oil"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "btn_add_oil"
 - assertVisible:
@@ -31,20 +33,28 @@ appId: com.northfield.saponilab
     element:
       id: "chip_lye_hybrid"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "chip_lye_hybrid"
 - scrollUntilVisible:
     element:
       text: "Dual-Lye Split:.*"
     direction: UP
+    centerElement: true
 - assertVisible:
     text: "Dual-Lye Split:.*"
 - scrollUntilVisible:
     element:
       id: "btn_save_batch"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "btn_save_batch"
+- scrollUntilVisible:
+    element:
+      id: "status_banner"
+    direction: UP
+    centerElement: true
 - assertVisible:
     id: "status_banner"
 - takeScreenshot: "maestro-artifacts/01-soap-saved-hybrid"
