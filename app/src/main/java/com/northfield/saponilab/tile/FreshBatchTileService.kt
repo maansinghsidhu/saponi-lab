@@ -1,5 +1,6 @@
 package com.northfield.saponilab.tile
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
@@ -16,11 +17,14 @@ class FreshBatchTileService : TileService() {
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
             label = "SaponiLab Batch"
-            subtitle = "Start Cure Timer"
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                subtitle = "Start Cure Timer"
+            }
             updateTile()
         }
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
         super.onClick()
         val intent = Intent(this, MainActivity::class.java).apply {
