@@ -5,12 +5,15 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi")
 class SaponiRootRobolectricTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
@@ -18,30 +21,36 @@ class SaponiRootRobolectricTest {
     @Test
     fun coldStartRendersSoapFormulationAndRadarCanvasWithoutLoginWall() {
         composeRule.onNodeWithText("SaponiLab").assertIsDisplayed()
-        composeRule.onNodeWithTag("formulation_radar_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("metric_primary_lye").assertIsDisplayed()
+        composeRule.onNodeWithTag("metric_primary_lye").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("formulation_radar_canvas").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun switchingToCandleModeUpdatesWaxAndFragranceMetrics() {
-        composeRule.onNodeWithTag("mode_candle").performClick()
-        composeRule.onNodeWithTag("metric_net_wax").assertIsDisplayed()
-        composeRule.onNodeWithTag("metric_fragrance_oil").assertIsDisplayed()
+        composeRule.onNodeWithTag("mode_candle").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("metric_net_wax").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("metric_fragrance_oil").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun savingBatchAndUnlockingDebugProPreviewWorksOffline() {
-        composeRule.onNodeWithTag("btn_save_batch").performClick()
+        composeRule.onNodeWithTag("btn_save_batch").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("nav_cure_cogs").performClick()
-        composeRule.onNodeWithTag("cogs_unit_cost").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("cogs_unit_cost").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_settings").performClick()
-        composeRule.onNodeWithTag("switch_debug_pro_preview").performClick()
-        composeRule.onNodeWithText("Atelier Pro Unlocked").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Atelier Pro Unlocked").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_library").performClick()
-        composeRule.onNodeWithTag("btn_scan_sds").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("txt_ai_parse_result").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_scan_sds").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("txt_ai_parse_result").performScrollTo().assertIsDisplayed()
     }
 }
