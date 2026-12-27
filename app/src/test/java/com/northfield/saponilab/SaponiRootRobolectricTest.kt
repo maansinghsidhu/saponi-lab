@@ -2,6 +2,8 @@ package com.northfield.saponilab
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -44,13 +46,17 @@ class SaponiRootRobolectricTest {
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Atelier Pro Unlocked").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("Atelier Pro Unlocked").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_library").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("btn_scan_sds").performScrollTo().performClick()
-        composeRule.waitForIdle()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("txt_ai_parse_result").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("txt_ai_parse_result").performScrollTo().assertIsDisplayed()
     }
 }
